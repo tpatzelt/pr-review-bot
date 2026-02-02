@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pr-review-bot"
+version = "0.1.0"
+description = "Production-grade git PR review bot using LangGraph and Ollama"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13,<3.14"
+authors = [
+    { name = "PR Review Bot Team" }
+]
+keywords = ["git", "pr", "code-review", "ai", "langgraph", "ollama"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "httpx>=0.25.0",
+    "langchain>=0.2.0",
+    "langchain-community>=0.2.0",
+    "langchain-ollama>=0.1.0",
+    "langgraph>=0.2.0",
+]
+
+[project.scripts]
+pr-review-bot = "pr_review_bot.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/example/pr-review-bot"
+Documentation = "https://github.com/example/pr-review-bot#readme"
+Repository = "https://github.com/example/pr-review-bot"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pr_review_bot"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+
+[dependency-groups]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-asyncio>=0.21.0",
+    "ty>=0.0.14",
+    "ruff>=0.1.0",
+    "pre-commit>=3.6.0",
+]
