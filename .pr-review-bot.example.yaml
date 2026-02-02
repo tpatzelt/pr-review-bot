@@ -1,0 +1,46 @@
+# Example configuration for pr-review-bot
+
+# LLM settings
+llm:
+  model: "llama3.2"
+  temperature: 0.1
+  top_p: 0.9
+  num_ctx: 8192
+  base_url: "http://localhost:11434"
+  timeout: 120.0
+  max_retries: 3
+
+# Review settings
+review:
+  max_inline_comments: 20
+  context_lines: 3
+  priorities:
+    - "*.py"
+    - "*.ts"
+    - "*.go"
+  ignore_patterns:
+    - "*.lock"
+    - "package-lock.json"
+    - "*.min.js"
+  max_file_size_kb: 500
+  max_diff_lines: 5000
+
+# GitHub settings
+github:
+  api_url: "https://api.github.com"
+  timeout: 30.0
+  max_retries: 3
+
+# Safety settings
+safety:
+  compliance_mode: false
+  persistent_memory: false
+  redact_secrets: true
+  max_log_length: 1000
+
+# Output settings
+output:
+  include_risk_assessment: true
+  include_test_suggestions: true
+  severity_threshold: "nit"  # blocker|major|minor|nit
+  max_summary_length: 2000
